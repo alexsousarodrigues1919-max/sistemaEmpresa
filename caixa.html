@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 24px; }
+        
+        .btn-voltar {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-voltar:hover { background: rgba(255,255,255,0.3); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.green .value { color: #10b981; }
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.red .value { color: #ef4444; }
+        .stat-card.blue { border-left-color: #3b82f6; }
+        .stat-card.blue .value { color: #3b82f6; }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filtros select,
+        .filtros input {
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-cash-register"></i> Controle de Caixa</h1>
+        <button class="btn-voltar" onclick="window.location.href='sistema-principal.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card green">
+                <h4><i class="fas fa-arrow-up"></i> Total Entradas</h4>
+                <div class="value" id="statEntradas">R$ 0,00</div>
+            </div>
+            <div class="stat-card red">
+                <h4><i class="fas fa-arrow-down"></i> Total Saídas</h4>
+                <div class="value" id="statSaidas">R$ 0,00</div>
+            </div>
+            <div class="stat-card blue">
+                <h4><i class="fas fa-wallet"></i> Saldo em Caixa</h4>
+                <div class="value" id="statSaldo">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <h4><i class="fas fa-exchange-alt"></i> Total Movimentos</h4>
+                <div class="value" id="statMovimentos">0</div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <div class="tabs">
+                <button class="tab active" onclick="mudarAba('entrada')">
+                    <i class="fas fa-plus-circle"></i> Nova Entrada
+                </button>
+                <button class="tab" onclick="mudarAba('saida')">
+                    <i class="fas fa-minus-circle"></i> Nova Saída
+                </button>
+                <button class="tab" onclick="mudarAba('movimentos')">
+                    <i class="fas fa-list"></i> Movimentos
+                </button>
+            </div>
+            
+            <div id="entrada" class="tab-content active">
+                <h2><i class="fas fa-plus-circle"></i> Registrar Entrada</h2>
+                <form id="formEntrada">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Valor *</label>
+                            <input type="number" id="entradaValor" step="0.01" required placeholder="0,00">
+                        </div>
+                        <div class="form-group">
+                            <label>Data *</label>
+                            <input type="date" id="entradaData" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria *</label>
+                            <select id="entradaCategoria" required>
+                                <option value="">Selecione</option>
+                                <option value="Venda">Venda</option>
+                                <option value="Serviço">Serviço</option>
+                                <option value="Pagamento Cliente">Pagamento de Cliente</option>
+                                <option value="Devolução">Devolução</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Forma de Pagamento *</label>
+                            <select id="entradaForma" required>
+                                <option value="Dinheiro">Dinheiro</option>
+                                <option value="Cartão Débito">Cartão Débito</option>
+                                <option value="Cartão Crédito">Cartão Crédito</option>
+                                <option value="PIX">PIX</option>
+                                <option value="Transferência">Transferência</option>
+                                <option value="Cheque">Cheque</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição *</label>
+                        <input type="text" id="entradaDescricao" required placeholder="Ex: Venda de produto X">
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea id="entradaObs" rows="2" placeholder="Informações adicionais..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Registrar Entrada
+                    </button>
+                </form>
+            </div>
+            
+            <div id="saida" class="tab-content">
+                <h2><i class="fas fa-minus-circle"></i> Registrar Saída</h2>
+                <form id="formSaida">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Valor *</label>
+                            <input type="number" id="saidaValor" step="0.01" required placeholder="0,00">
+                        </div>
+                        <div class="form-group">
+                            <label>Data *</label>
+                            <input type="date" id="saidaData" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria *</label>
+                            <select id="saidaCategoria" required>
+                                <option value="">Selecione</option>
+                                <option value="Compra">Compra de Mercadoria</option>
+                                <option value="Fornecedor">Pagamento Fornecedor</option>
+                                <option value="Salário">Salário</option>
+                                <option value="Aluguel">Aluguel</option>
+                                <option value="Conta Água">Conta de Água</option>
+                                <option value="Conta Luz">Conta de Luz</option>
+                                <option value="Internet">Internet</option>
+                                <option value="Telefone">Telefone</option>
+                                <option value="Combustível">Combustível</option>
+                                <option value="Manutenção">Manutenção</option>
+                                <option value="Impostos">Impostos</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Forma de Pagamento *</label>
+                            <select id="saidaForma" required>
+                                <option value="Dinheiro">Dinheiro</option>
+                                <option value="Cartão Débito">Cartão Débito</option>
+                                <option value="Cartão Crédito">Cartão Crédito</option>
+                                <option value="PIX">PIX</option>
+                                <option value="Transferência">Transferência</option>
+                                <option value="Cheque">Cheque</option>
+                                <option value="Boleto">Boleto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição *</label>
+                        <input type="text" id="saidaDescricao" required placeholder="Ex: Pagamento de conta de luz">
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea id="saidaObs" rows="2" placeholder="Informações adicionais..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-save"></i> Registrar Saída
+                    </button>
+                </form>
+            </div>
+            
+            <div id="movimentos" class="tab-content">
+                <h2><i class="fas fa-list"></i> Movimentos do Caixa</h2>
+                
+                <div class="filtros">
+                    <select id="filtroTipo" onchange="carregarMovimentos()">
+                        <option value="">Todos os Tipos</option>
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                    
+                    <select id="filtroPeriodo" onchange="carregarMovimentos()">
+                        <option value="">Todo Período</option>
+                        <option value="hoje">Hoje</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes">Este Mês</option>
+                        <option value="ano">Este Ano</option>
+                    </select>
+                    
+                    <input type="date" id="filtroDataInicio" onchange="carregarMovimentos()" placeholder="Data início">
+                    <input type="date" id="filtroDataFim" onchange="carregarMovimentos()" placeholder="Data fim">
+                    
+                    <button class="btn btn-primary" onclick="limparFiltros()">
+                        <i class="fas fa-times"></i> Limpar Filtros
+                    </button>
+                </div>
+                
+                <div id="listaMovimentos"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        sistema.verificarAuth();
+        
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('entradaData').value = hoje;
+        document.getElementById('saidaData').value = hoje;
+        
+        carregarMovimentos();
+        atualizarEstatisticas();
+        
+        document.getElementById('formEntrada').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const movimento = {
+                id: Date.now().toString(),
+                tipo: 'entrada',
+                valor: parseFloat(document.getElementById('entradaValor').value),
+                data: document.getElementById('entradaData').value,
+                categoria: document.getElementById('entradaCategoria').value,
+                forma: document.getElementById('entradaForma').value,
+                descricao: document.getElementById('entradaDescricao').value,
+                observacoes: document.getElementById('entradaObs').value,
+                dataRegistro: new Date().toISOString()
+            };
+            
+            const movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            movimentos.push(movimento);
+            localStorage.setItem('sistema_caixa', JSON.stringify(movimentos));
+            
+            alert('Entrada registrada com sucesso!');
+            document.getElementById('formEntrada').reset();
+            document.getElementById('entradaData').value = hoje;
+            
+            atualizarEstatisticas();
+            carregarMovimentos();
+        });
+        
+        document.getElementById('formSaida').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const movimento = {
+                id: Date.now().toString(),
+                tipo: 'saida',
+                valor: parseFloat(document.getElementById('saidaValor').value),
+                data: document.getElementById('saidaData').value,
+                categoria: document.getElementById('saidaCategoria').value,
+                forma: document.getElementById('saidaForma').value,
+                descricao: document.getElementById('saidaDescricao').value,
+                observacoes: document.getElementById('saidaObs').value,
+                dataRegistro: new Date().toISOString()
+            };
+            
+            const movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            movimentos.push(movimento);
+            localStorage.setItem('sistema_caixa', JSON.stringify(movimentos));
+            
+            alert('Saída registrada com sucesso!');
+            document.getElementById('formSaida').reset();
+            document.getElementById('saidaData').value = hoje;
+            
+            atualizarEstatisticas();
+            carregarMovimentos();
+        });
+        
+        function atualizarEstatisticas() {
+            let movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            
+            const totalEntradas = movimentos
+                .filter(m => m.tipo === 'entrada')
+                .reduce((sum, m) => sum + m.valor, 0);
+            
+            const totalSaidas = movimentos
+                .filter(m => m.tipo === 'saida')
+                .reduce((sum, m) => sum + m.valor, 0);
+            
+            const saldo = totalEntradas - totalSaidas;
+            
+            document.getElementById('statEntradas').textContent = formatarMoeda(totalEntradas);
+            document.getElementById('statSaidas').textContent = formatarMoeda(totalSaidas);
+            document.getElementById('statSaldo').textContent = formatarMoeda(saldo);
+            document.getElementById('statMovimentos').textContent = movimentos.length;
+        }
+        
+        function carregarMovimentos() {
+            let movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            
+            const filtroTipo = document.getElementById('filtroTipo').value;
+            const filtroPeriodo = document.getElementById('filtroPeriodo').value;
+            const dataInicio = document.getElementById('filtroDataInicio').value;
+            const dataFim = document.getElementById('filtroDataFim').value;
+            
+            if (filtroTipo) {
+                movimentos = movimentos.filter(m => m.tipo === filtroTipo);
+            }
+            
+            if (filtroPeriodo) {
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                
+                movimentos = movimentos.filter(m => {
+                    const dataM = new Date(m.data);
+                    dataM.setHours(0, 0, 0, 0);
+                    
+                    if (filtroPeriodo === 'hoje') {
+                        return dataM.getTime() === hoje.getTime();
+                    } else if (filtroPeriodo === 'semana') {
+                        const inicioSemana = new Date(hoje);
+                        inicioSemana.setDate(inicioSemana.getDate() - inicioSemana.getDay());
+                        const fimSemana = new Date(inicioSemana);
+                        fimSemana.setDate(fimSemana.getDate() + 6);
+                        return dataM >= inicioSemana && dataM <= fimSemana;
+                    } else if (filtroPeriodo === 'mes') {
+                        return dataM.getMonth() === hoje.getMonth() && dataM.getFullYear() === hoje.getFullYear();
+                    } else if (filtroPeriodo === 'ano') {
+                        return dataM.getFullYear() === hoje.getFullYear();
+                    }
+                    return true;
+                });
+            }
+            
+            if (dataInicio) {
+                movimentos = movimentos.filter(m => m.data >= dataInicio);
+            }
+            
+            if (dataFim) {
+                movimentos = movimentos.filter(m => m.data <= dataFim);
+            }
+            
+            const container = document.getElementById('listaMovimentos');
+            
+            if (movimentos.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Nenhum movimento encontrado</p></div>';
+                return;
+            }
+            
+            movimentos.sort((a, b) => new Date(b.data) - new Date(a.data));
+            
+            let html = '<table><thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th>Forma</th><th>Valor</th><th>Ação</th></tr></thead><tbody>';
+            
+            movimentos.forEach(m => {
+                const badgeTipo = m.tipo === 'entrada' ? 'badge-success' : 'badge-danger';
+                const tipoTexto = m.tipo === 'entrada' ? 'Entrada' : 'Saída';
+                
+                html += '<tr>';
+                html += `<td>${formatarData(m.data)}</td>`;
+                html += `<td><span class="badge ${badgeTipo}">${tipoTexto}</span></td>`;
+                html += `<td>${m.categoria}</td>`;
+                html += `<td>${m.descricao}<br><small style="color: #666;">${m.observacoes || '-'}</small></td>`;
+                html += `<td><span class="badge badge-info">${m.forma}</span></td>`;
+                html += `<td><strong style="color: ${m.tipo === 'entrada' ? '#10b981' : '#ef4444'}">${formatarMoeda(m.valor)}</strong></td>`;
+                html += `<td>
+                    <button class="btn btn-danger" onclick="excluirMovimento('${m.id}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        function excluirMovimento(id) {
+            if (!confirm('Deseja realmente excluir este movimento?')) return;
+            
+            let movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            movimentos = movimentos.filter(m => m.id !== id);
+            localStorage.setItem('sistema_caixa', JSON.stringify(movimentos));
+            
+            atualizarEstatisticas();
+            carregarMovimentos();
+        }
+        
+        function limparFiltros() {
+            document.getElementById('filtroTipo').value = '';
+            document.getElementById('filtroPeriodo').value = '';
+            document.getElementById('filtroDataInicio').value = '';
+            document.getElementById('filtroDataFim').value = '';
+            carregarMovimentos();
+        }
+        
+        function mudarAba(aba) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.closest('.tab').classList.add('active');
+            document.getElementById(aba).classList.add('active');
+        }
+    </script>
+</body>
+</html>

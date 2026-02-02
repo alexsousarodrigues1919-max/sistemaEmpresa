@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcar Atendimento - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 24px; }
+        
+        .btn-voltar {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-voltar:hover { background: rgba(255,255,255,0.3); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filtros select {
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-calendar-check"></i> Marcar Atendimento</h1>
+        <button class="btn-voltar" onclick="window.location.href='sistema-principal.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="box">
+            <h2><i class="fas fa-plus"></i> Novo Atendimento</h2>
+            <form id="formAtendimento">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="atCliente" required>
+                            <option value="">Selecione o cliente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Data *</label>
+                        <input type="date" id="atData" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário *</label>
+                        <input type="time" id="atHora" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="atStatus" required>
+                            <option value="agendado">Agendado</option>
+                            <option value="confirmado">Confirmado</option>
+                            <option value="em-atendimento">Em Atendimento</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Serviço *</label>
+                    <input type="text" id="atServico" required placeholder="Ex: Consulta, Procedimento, Avaliação...">
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="atObs" rows="3" placeholder="Detalhes do atendimento..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Agendar Atendimento
+                </button>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2><i class="fas fa-list"></i> Atendimentos Agendados</h2>
+            
+            <div class="filtros">
+                <select id="filtroStatus" onchange="carregarAtendimentos()">
+                    <option value="">Todos os Status</option>
+                    <option value="agendado">Agendado</option>
+                    <option value="confirmado">Confirmado</option>
+                    <option value="em-atendimento">Em Atendimento</option>
+                    <option value="concluido">Concluído</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                
+                <select id="filtroData" onchange="carregarAtendimentos()">
+                    <option value="">Todas as Datas</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="amanha">Amanhã</option>
+                    <option value="semana">Esta Semana</option>
+                    <option value="mes">Este Mês</option>
+                </select>
+            </div>
+            
+            <div id="listaAtendimentos"></div>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        sistema.verificarAuth();
+        
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('atData').value = hoje;
+        
+        carregarClientes();
+        carregarAtendimentos();
+        
+        function carregarClientes() {
+            const clientes = sistema.getClientes();
+            const select = document.getElementById('atCliente');
+            
+            clientes.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.nome} - ${c.telefone}`;
+                select.appendChild(option);
+            });
+        }
+        
+        document.getElementById('formAtendimento').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const clienteId = document.getElementById('atCliente').value;
+            const clientes = sistema.getClientes();
+            const cliente = clientes.find(c => c.id === clienteId);
+            
+            const atendimento = {
+                id: Date.now().toString(),
+                clienteId: clienteId,
+                clienteNome: cliente.nome,
+                clienteTelefone: cliente.telefone,
+                data: document.getElementById('atData').value,
+                hora: document.getElementById('atHora').value,
+                servico: document.getElementById('atServico').value,
+                status: document.getElementById('atStatus').value,
+                observacoes: document.getElementById('atObs').value,
+                dataCriacao: new Date().toISOString()
+            };
+            
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            atendimentos.push(atendimento);
+            localStorage.setItem('sistema_atendimentos', JSON.stringify(atendimentos));
+            
+            alert('Atendimento agendado com sucesso!');
+            document.getElementById('formAtendimento').reset();
+            document.getElementById('atData').value = hoje;
+            document.getElementById('atStatus').value = 'agendado';
+            
+            carregarAtendimentos();
+        });
+        
+        function carregarAtendimentos() {
+            let atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            
+            const filtroStatus = document.getElementById('filtroStatus').value;
+            const filtroData = document.getElementById('filtroData').value;
+            
+            if (filtroStatus) {
+                atendimentos = atendimentos.filter(a => a.status === filtroStatus);
+            }
+            
+            if (filtroData) {
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                
+                atendimentos = atendimentos.filter(a => {
+                    const dataAt = new Date(a.data);
+                    dataAt.setHours(0, 0, 0, 0);
+                    
+                    if (filtroData === 'hoje') {
+                        return dataAt.getTime() === hoje.getTime();
+                    } else if (filtroData === 'amanha') {
+                        const amanha = new Date(hoje);
+                        amanha.setDate(amanha.getDate() + 1);
+                        return dataAt.getTime() === amanha.getTime();
+                    } else if (filtroData === 'semana') {
+                        const fimSemana = new Date(hoje);
+                        fimSemana.setDate(fimSemana.getDate() + 7);
+                        return dataAt >= hoje && dataAt <= fimSemana;
+                    } else if (filtroData === 'mes') {
+                        return dataAt.getMonth() === hoje.getMonth() && dataAt.getFullYear() === hoje.getFullYear();
+                    }
+                    return true;
+                });
+            }
+            
+            const container = document.getElementById('listaAtendimentos');
+            
+            if (atendimentos.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Nenhum atendimento encontrado</p></div>';
+                return;
+            }
+            
+            atendimentos.sort((a, b) => {
+                const dataA = new Date(a.data + ' ' + a.hora);
+                const dataB = new Date(b.data + ' ' + b.hora);
+                return dataA - dataB;
+            });
+            
+            let html = '<table><thead><tr><th>Data/Hora</th><th>Cliente</th><th>Serviço</th><th>Status</th><th>Ações</th></tr></thead><tbody>';
+            
+            atendimentos.forEach(a => {
+                const statusBadge = {
+                    'agendado': 'badge-info',
+                    'confirmado': 'badge-success',
+                    'em-atendimento': 'badge-warning',
+                    'concluido': 'badge-success',
+                    'cancelado': 'badge-danger'
+                }[a.status] || 'badge-info';
+                
+                const statusTexto = {
+                    'agendado': 'Agendado',
+                    'confirmado': 'Confirmado',
+                    'em-atendimento': 'Em Atendimento',
+                    'concluido': 'Concluído',
+                    'cancelado': 'Cancelado'
+                }[a.status] || a.status;
+                
+                html += '<tr>';
+                html += `<td><strong>${formatarData(a.data)}</strong><br>${a.hora}</td>`;
+                html += `<td><strong>${a.clienteNome}</strong><br>${a.clienteTelefone}</td>`;
+                html += `<td>${a.servico}<br><small style="color: #666;">${a.observacoes || '-'}</small></td>`;
+                html += `<td><span class="badge ${statusBadge}">${statusTexto}</span></td>`;
+                html += `<td>
+                    <button class="btn btn-warning" onclick="editarStatus('${a.id}')">
+                        <i class="fas fa-edit"></i> Status
+                    </button>
+                    <button class="btn btn-danger" onclick="excluirAtendimento('${a.id}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        function editarStatus(id) {
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            const atendimento = atendimentos.find(a => a.id === id);
+            
+            if (!atendimento) return;
+            
+            const novoStatus = prompt(
+                'Alterar status para:\n' +
+                '1 - Agendado\n' +
+                '2 - Confirmado\n' +
+                '3 - Em Atendimento\n' +
+                '4 - Concluído\n' +
+                '5 - Cancelado',
+                '1'
+            );
+            
+            const statusMap = {
+                '1': 'agendado',
+                '2': 'confirmado',
+                '3': 'em-atendimento',
+                '4': 'concluido',
+                '5': 'cancelado'
+            };
+            
+            if (statusMap[novoStatus]) {
+                atendimento.status = statusMap[novoStatus];
+                localStorage.setItem('sistema_atendimentos', JSON.stringify(atendimentos));
+                carregarAtendimentos();
+            }
+        }
+        
+        function excluirAtendimento(id) {
+            if (!confirm('Deseja realmente excluir este atendimento?')) return;
+            
+            let atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            atendimentos = atendimentos.filter(a => a.id !== id);
+            localStorage.setItem('sistema_atendimentos', JSON.stringify(atendimentos));
+            
+            carregarAtendimentos();
+        }
+    </script>
+</body>
+</html>

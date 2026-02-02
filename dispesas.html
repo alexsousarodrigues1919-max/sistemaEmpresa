@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 24px; }
+        
+        .btn-voltar {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-voltar:hover { background: rgba(255,255,255,0.3); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.red .value { color: #ef4444; }
+        .stat-card.orange { border-left-color: #f59e0b; }
+        .stat-card.orange .value { color: #f59e0b; }
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.green .value { color: #10b981; }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filtros select,
+        .filtros input {
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-file-invoice-dollar"></i> Controle de Despesas</h1>
+        <button class="btn-voltar" onclick="window.location.href='sistema-principal.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card red">
+                <h4><i class="fas fa-receipt"></i> Total Despesas</h4>
+                <div class="value" id="statTotal">R$ 0,00</div>
+            </div>
+            <div class="stat-card orange">
+                <h4><i class="fas fa-clock"></i> Pendentes</h4>
+                <div class="value" id="statPendentes">R$ 0,00</div>
+            </div>
+            <div class="stat-card green">
+                <h4><i class="fas fa-check-circle"></i> Pagas</h4>
+                <div class="value" id="statPagas">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <h4><i class="fas fa-list"></i> Quantidade</h4>
+                <div class="value" id="statQuantidade">0</div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2><i class="fas fa-plus"></i> Nova Despesa</h2>
+            <form id="formDespesa">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Descrição *</label>
+                        <input type="text" id="despDescricao" required placeholder="Ex: Conta de luz">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria *</label>
+                        <select id="despCategoria" required>
+                            <option value="">Selecione</option>
+                            <option value="Aluguel">Aluguel</option>
+                            <option value="Água">Água</option>
+                            <option value="Luz">Luz</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Telefone">Telefone</option>
+                            <option value="Salário">Salário</option>
+                            <option value="Fornecedor">Fornecedor</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Combustível">Combustível</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Material Escritório">Material de Escritório</option>
+                            <option value="Impostos">Impostos</option>
+                            <option value="Taxas">Taxas</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Treinamento">Treinamento</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor *</label>
+                        <input type="number" id="despValor" step="0.01" required placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Vencimento *</label>
+                        <input type="date" id="despVencimento" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="despStatus" required>
+                            <option value="pendente">Pendente</option>
+                            <option value="paga">Paga</option>
+                            <option value="atrasada">Atrasada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Forma de Pagamento</label>
+                        <select id="despForma">
+                            <option value="">Não informado</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                            <option value="Cartão Débito">Cartão Débito</option>
+                            <option value="Cartão Crédito">Cartão Crédito</option>
+                            <option value="PIX">PIX</option>
+                            <option value="Transferência">Transferência</option>
+                            <option value="Boleto">Boleto</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fornecedor/Beneficiário</label>
+                    <input type="text" id="despFornecedor" placeholder="Ex: Empresa XYZ Ltda">
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="despObs" rows="2" placeholder="Informações adicionais..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Cadastrar Despesa
+                </button>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2><i class="fas fa-list"></i> Lista de Despesas</h2>
+            
+            <div class="filtros">
+                <select id="filtroStatus" onchange="carregarDespesas()">
+                    <option value="">Todos os Status</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="paga">Paga</option>
+                    <option value="atrasada">Atrasada</option>
+                </select>
+                
+                <select id="filtroCategoria" onchange="carregarDespesas()">
+                    <option value="">Todas as Categorias</option>
+                    <option value="Aluguel">Aluguel</option>
+                    <option value="Água">Água</option>
+                    <option value="Luz">Luz</option>
+                    <option value="Internet">Internet</option>
+                    <option value="Telefone">Telefone</option>
+                    <option value="Salário">Salário</option>
+                    <option value="Fornecedor">Fornecedor</option>
+                    <option value="Compras">Compras</option>
+                    <option value="Combustível">Combustível</option>
+                    <option value="Manutenção">Manutenção</option>
+                    <option value="Material Escritório">Material de Escritório</option>
+                    <option value="Impostos">Impostos</option>
+                    <option value="Taxas">Taxas</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Treinamento">Treinamento</option>
+                    <option value="Outros">Outros</option>
+                </select>
+                
+                <select id="filtroPeriodo" onchange="carregarDespesas()">
+                    <option value="">Todo Período</option>
+                    <option value="mes">Este Mês</option>
+                    <option value="mesProximo">Próximo Mês</option>
+                    <option value="vencendo">Vencendo em 7 dias</option>
+                </select>
+                
+                <button class="btn btn-primary" onclick="limparFiltros()">
+                    <i class="fas fa-times"></i> Limpar Filtros
+                </button>
+            </div>
+            
+            <div id="listaDespesas"></div>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        sistema.verificarAuth();
+        
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('despVencimento').value = hoje;
+        
+        carregarDespesas();
+        atualizarEstatisticas();
+        
+        document.getElementById('formDespesa').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const despesa = {
+                id: Date.now().toString(),
+                descricao: document.getElementById('despDescricao').value,
+                categoria: document.getElementById('despCategoria').value,
+                valor: parseFloat(document.getElementById('despValor').value),
+                vencimento: document.getElementById('despVencimento').value,
+                status: document.getElementById('despStatus').value,
+                forma: document.getElementById('despForma').value,
+                fornecedor: document.getElementById('despFornecedor').value,
+                observacoes: document.getElementById('despObs').value,
+                dataCadastro: new Date().toISOString()
+            };
+            
+            const despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            despesas.push(despesa);
+            localStorage.setItem('sistema_despesas', JSON.stringify(despesas));
+            
+            alert('Despesa cadastrada com sucesso!');
+            document.getElementById('formDespesa').reset();
+            document.getElementById('despVencimento').value = hoje;
+            document.getElementById('despStatus').value = 'pendente';
+            
+            atualizarEstatisticas();
+            carregarDespesas();
+        });
+        
+        function atualizarEstatisticas() {
+            const despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            
+            const total = despesas.reduce((sum, d) => sum + d.valor, 0);
+            const pendentes = despesas.filter(d => d.status === 'pendente').reduce((sum, d) => sum + d.valor, 0);
+            const pagas = despesas.filter(d => d.status === 'paga').reduce((sum, d) => sum + d.valor, 0);
+            
+            document.getElementById('statTotal').textContent = formatarMoeda(total);
+            document.getElementById('statPendentes').textContent = formatarMoeda(pendentes);
+            document.getElementById('statPagas').textContent = formatarMoeda(pagas);
+            document.getElementById('statQuantidade').textContent = despesas.length;
+        }
+        
+        function carregarDespesas() {
+            let despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            
+            const filtroStatus = document.getElementById('filtroStatus').value;
+            const filtroCategoria = document.getElementById('filtroCategoria').value;
+            const filtroPeriodo = document.getElementById('filtroPeriodo').value;
+            
+            if (filtroStatus) {
+                despesas = despesas.filter(d => d.status === filtroStatus);
+            }
+            
+            if (filtroCategoria) {
+                despesas = despesas.filter(d => d.categoria === filtroCategoria);
+            }
+            
+            if (filtroPeriodo) {
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                
+                despesas = despesas.filter(d => {
+                    const vencimento = new Date(d.vencimento);
+                    vencimento.setHours(0, 0, 0, 0);
+                    
+                    if (filtroPeriodo === 'mes') {
+                        return vencimento.getMonth() === hoje.getMonth() && vencimento.getFullYear() === hoje.getFullYear();
+                    } else if (filtroPeriodo === 'mesProximo') {
+                        const proximoMes = new Date(hoje);
+                        proximoMes.setMonth(proximoMes.getMonth() + 1);
+                        return vencimento.getMonth() === proximoMes.getMonth() && vencimento.getFullYear() === proximoMes.getFullYear();
+                    } else if (filtroPeriodo === 'vencendo') {
+                        const seteDias = new Date(hoje);
+                        seteDias.setDate(seteDias.getDate() + 7);
+                        return vencimento >= hoje && vencimento <= seteDias;
+                    }
+                    return true;
+                });
+            }
+            
+            const container = document.getElementById('listaDespesas');
+            
+            if (despesas.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Nenhuma despesa encontrada</p></div>';
+                return;
+            }
+            
+            despesas.sort((a, b) => new Date(a.vencimento) - new Date(b.vencimento));
+            
+            let html = '<table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Fornecedor</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>';
+            
+            despesas.forEach(d => {
+                const statusBadge = {
+                    'pendente': 'badge-warning',
+                    'paga': 'badge-success',
+                    'atrasada': 'badge-danger'
+                }[d.status] || 'badge-info';
+                
+                const statusTexto = {
+                    'pendente': 'Pendente',
+                    'paga': 'Paga',
+                    'atrasada': 'Atrasada'
+                }[d.status] || d.status;
+                
+                html += '<tr>';
+                html += `<td><strong>${formatarData(d.vencimento)}</strong></td>`;
+                html += `<td>${d.descricao}<br><small style="color: #666;">${d.observacoes || '-'}</small></td>`;
+                html += `<td><span class="badge badge-info">${d.categoria}</span></td>`;
+                html += `<td>${d.fornecedor || '-'}</td>`;
+                html += `<td><strong>${formatarMoeda(d.valor)}</strong></td>`;
+                html += `<td><span class="badge ${statusBadge}">${statusTexto}</span></td>`;
+                html += `<td>
+                    <button class="btn btn-warning" onclick="alterarStatus('${d.id}')">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    <button class="btn btn-danger" onclick="excluirDespesa('${d.id}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        function alterarStatus(id) {
+            const despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            const despesa = despesas.find(d => d.id === id);
+            
+            if (!despesa) return;
+            
+            const novoStatus = prompt(
+                'Alterar status para:\n' +
+                '1 - Pendente\n' +
+                '2 - Paga\n' +
+                '3 - Atrasada',
+                '1'
+            );
+            
+            const statusMap = {
+                '1': 'pendente',
+                '2': 'paga',
+                '3': 'atrasada'
+            };
+            
+            if (statusMap[novoStatus]) {
+                despesa.status = statusMap[novoStatus];
+                localStorage.setItem('sistema_despesas', JSON.stringify(despesas));
+                atualizarEstatisticas();
+                carregarDespesas();
+            }
+        }
+        
+        function excluirDespesa(id) {
+            if (!confirm('Deseja realmente excluir esta despesa?')) return;
+            
+            let despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            despesas = despesas.filter(d => d.id !== id);
+            localStorage.setItem('sistema_despesas', JSON.stringify(despesas));
+            
+            atualizarEstatisticas();
+            carregarDespesas();
+        }
+        
+        function limparFiltros() {
+            document.getElementById('filtroStatus').value = '';
+            document.getElementById('filtroCategoria').value = '';
+            document.getElementById('filtroPeriodo').value = '';
+            carregarDespesas();
+        }
+    </script>
+</body>
+</html>

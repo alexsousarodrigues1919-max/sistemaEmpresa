@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .menu-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .menu-card i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .menu-card.blue i { color: #667eea; }
+        .menu-card.green i { color: #10b981; }
+        .menu-card.orange i { color: #f59e0b; }
+        .menu-card.red i { color: #ef4444; }
+        .menu-card.purple i { color: #8b5cf6; }
+        
+        .menu-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .menu-card p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .stat-card.blue .value { color: #667eea; }
+        .stat-card.green .value { color: #10b981; }
+        .stat-card.orange .value { color: #f59e0b; }
+        .stat-card.red .value { color: #ef4444; }
+        
+        .section-title {
+            font-size: 24px;
+            margin: 40px 0 20px 0;
+            color: #333;
+        }
+        
+        /* LOADING */
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: rgba(102, 126, 234, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+        
+        .loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .menu-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Carregando Sistema...</div>
+    </div>
+    
+    <div class="header">
+        <h1><i class="fas fa-briefcase"></i> Sistema Empresarial</h1>
+        <div class="user-info">
+            <span id="userName"></span>
+            <button class="btn-logout" onclick="sistema.logout()">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Estatísticas -->
+        <div class="stats">
+            <div class="stat-card blue">
+                <h4>Total de Clientes</h4>
+                <div class="value" id="totalClientes">0</div>
+            </div>
+            
+            <div class="stat-card green">
+                <h4>Receita do Mês</h4>
+                <div class="value" id="receitaMes">R$ 0</div>
+            </div>
+            
+            <div class="stat-card red">
+                <h4>Despesas do Mês</h4>
+                <div class="value" id="despesaMes">R$ 0</div>
+            </div>
+            
+            <div class="stat-card orange">
+                <h4>Saldo Atual</h4>
+                <div class="value" id="saldoAtual">R$ 0</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Módulos do Sistema</h2>
+        
+        <!-- Menu Principal -->
+        <div class="menu-grid">
+            <a href="clientes-sistema.html" class="menu-card blue">
+                <i class="fas fa-users"></i>
+                <h3>Clientes</h3>
+                <p>Cadastro completo de clientes</p>
+            </a>
+            
+            <a href="conta_clientes.html" class="menu-card blue">
+                <i class="fas fa-address-book"></i>
+                <h3>Conta de Clientes</h3>
+                <p>Histórico e movimentações</p>
+            </a>
+            
+            <a href="atendimento.html" class="menu-card orange">
+                <i class="fas fa-clock"></i>
+                <h3>Marcar Atendimento</h3>
+                <p>Agendar horários de atendimento</p>
+            </a>
+            
+            <a href="agenda.html" class="menu-card orange">
+                <i class="fas fa-calendar-days"></i>
+                <h3>Agenda</h3>
+                <p>Visualizar agenda completa</p>
+            </a>
+            
+            <a href="caixa.html" class="menu-card green">
+                <i class="fas fa-cash-register"></i>
+                <h3>Caixa</h3>
+                <p>Controle de entradas e saídas</p>
+            </a>
+            
+            <a href="dispesas.html" class="menu-card red">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Despesas</h3>
+                <p>Controle de despesas</p>
+            </a>
+            
+            <a href="relatorios.html" class="menu-card purple">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Relatórios</h3>
+                <p>Relatórios e exportações</p>
+            </a>
+            
+            <a href="conta-sistema.html" class="menu-card purple">
+                <i class="fas fa-cog"></i>
+                <h3>Configurações</h3>
+                <p>Configurações do sistema</p>
+            </a>
+            
+            <a href="perfil-sistema.html" class="menu-card blue">
+                <i class="fas fa-user-circle"></i>
+                <h3>Meu Perfil</h3>
+                <p>Dados do usuário</p>
+            </a>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        // Verificar autenticação
+        const user = sistema.verificarAuth();
+        
+        if (user) {
+            document.getElementById('userName').textContent = user.nome;
+        }
+        
+        // Carregar estatísticas
+        function carregarStats() {
+            const stats = sistema.getEstatisticas();
+            
+            document.getElementById('totalClientes').textContent = stats.totalClientes;
+            document.getElementById('receitaMes').textContent = formatarMoeda(stats.receitaMes);
+            document.getElementById('despesaMes').textContent = formatarMoeda(stats.despesaMes);
+            document.getElementById('saldoAtual').textContent = formatarMoeda(stats.saldoAtual);
+        }
+        
+        // Carregar ao iniciar
+        carregarStats();
+        
+        // Atualizar a cada 30 segundos
+        setInterval(carregarStats, 30000);
+        
+        // Esconder loading após 1 segundo
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hide');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

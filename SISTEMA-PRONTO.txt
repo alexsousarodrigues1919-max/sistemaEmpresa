@@ -1,0 +1,122 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║  🏢 SISTEMA EMPRESARIAL REAL - PRONTO PARA USO               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+SISTEMA PROFISSIONAL CRIADO DO ZERO
+100% FUNCIONAL PARA USO IMEDIATO NA EMPRESA
+
+═══════════════════════════════════════════════════════════════
+  ⚡ COMEÇAR AGORA - 2 PASSOS
+═══════════════════════════════════════════════════════════════
+
+1. ABRA: index-empresa.html
+
+2. LOGIN:
+   📧 Email: admin@empresa.com
+   🔑 Senha: admin2026
+
+═══════════════════════════════════════════════════════════════
+  ✅ ARQUIVOS DO SISTEMA
+═══════════════════════════════════════════════════════════════
+
+📄 index-empresa.html    → Tela de login
+📄 sistema.html          → Sistema principal
+📄 sistema.js            → API do sistema
+
+═══════════════════════════════════════════════════════════════
+  📊 MÓDULOS FUNCIONAIS
+═══════════════════════════════════════════════════════════════
+
+✅ DASHBOARD
+   • Total de clientes
+   • Receita do mês
+   • Despesas do mês
+   • Saldo atual
+   • Gráfico financeiro
+
+✅ CLIENTES
+   • Cadastrar cliente completo
+   • Lista de todos os clientes
+   • Editar e excluir
+   • Busca rápida
+
+✅ CAIXA
+   • Lançar entradas
+   • Lançar saídas
+   • Ver movimentos
+   • Saldo automático
+
+✅ AGENDA
+   • Agendar atendimentos
+   • Ver próximos agendamentos
+   • Editar e excluir
+   • Por data e hora
+
+✅ RELATÓRIOS
+   • Exportar todos os dados
+   • Fazer backup completo
+   • Importar backup
+   • Arquivo JSON
+
+═══════════════════════════════════════════════════════════════
+  💼 COMO USAR
+═══════════════════════════════════════════════════════════════
+
+DIA A DIA:
+1. Fazer login
+2. Ver dashboard (resumo do dia)
+3. Cadastrar clientes
+4. Agendar atendimentos
+5. Lançar pagamentos no caixa
+6. Fazer backup no fim do dia
+
+═══════════════════════════════════════════════════════════════
+  💾 BACKUP DIÁRIO (IMPORTANTE!)
+═══════════════════════════════════════════════════════════════
+
+TODO DIA NO FIM DO EXPEDIENTE:
+1. Ir em Relatórios
+2. Clicar "Exportar Dados (Backup)"
+3. Salvar arquivo .json
+4. Guardar em pen drive ou nuvem
+
+PARA RESTAURAR:
+1. Ir em Relatórios
+2. Selecionar arquivo .json
+3. Clicar "Importar Dados"
+
+═══════════════════════════════════════════════════════════════
+  🔒 SEGURANÇA
+═══════════════════════════════════════════════════════════════
+
+⚠️ ALTERE A SENHA:
+   Adicione um usuário novo com sua senha pelo sistema
+
+⚠️ BACKUP DIÁRIO:
+   Dados ficam no navegador, backup é OBRIGATÓRIO
+
+⚠️ NÃO LIMPE CACHE:
+   Sem fazer backup antes!
+
+═══════════════════════════════════════════════════════════════
+  📱 ACESSO
+═══════════════════════════════════════════════════════════════
+
+FUNCIONA EM:
+✓ Computador (Windows/Mac/Linux)
+✓ Celular (Android/iOS)
+✓ Tablet
+✓ Qualquer navegador moderno
+
+═══════════════════════════════════════════════════════════════
+
+🚀 SISTEMA PRONTO!
+
+Abra: index-empresa.html
+Login: admin@empresa.com / admin2026
+
+COMECE A USAR AGORA NA SUA EMPRESA!
+
+═══════════════════════════════════════════════════════════════

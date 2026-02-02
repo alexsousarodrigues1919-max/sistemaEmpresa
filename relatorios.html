@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 24px; }
+        
+        .btn-voltar {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-voltar:hover { background: rgba(255,255,255,0.3); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .relatorios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .relatorio-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .relatorio-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .relatorio-card .icone {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .relatorio-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .relatorio-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-info {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .resumo-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .resumo-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .resumo-item:last-child {
+            border-bottom: none;
+        }
+        
+        .resumo-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .resumo-valor {
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .resumo-valor.positivo { color: #10b981; }
+        .resumo-valor.negativo { color: #ef4444; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        @media print {
+            .header, .btn-voltar, .btn, .relatorios-grid { display: none; }
+            body { background: white; }
+            .box { box-shadow: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .relatorios-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-chart-bar"></i> Relatórios</h1>
+        <button class="btn-voltar" onclick="window.location.href='sistema-principal.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="relatorios-grid">
+            <div class="relatorio-card" onclick="gerarRelatorioFinanceiro()">
+                <div class="icone"><i class="fas fa-dollar-sign"></i></div>
+                <h3>Relatório Financeiro</h3>
+                <p>Resumo completo de entradas, saídas e saldo do período</p>
+            </div>
+            
+            <div class="relatorio-card" onclick="gerarRelatorioClientes()">
+                <div class="icone"><i class="fas fa-users"></i></div>
+                <h3>Relatório de Clientes</h3>
+                <p>Lista completa de clientes cadastrados com informações</p>
+            </div>
+            
+            <div class="relatorio-card" onclick="gerarRelatorioDespesas()">
+                <div class="icone"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Relatório de Despesas</h3>
+                <p>Análise detalhada de todas as despesas do período</p>
+            </div>
+            
+            <div class="relatorio-card" onclick="gerarRelatorioAtendimentos()">
+                <div class="icone"><i class="fas fa-calendar-check"></i></div>
+                <h3>Relatório de Atendimentos</h3>
+                <p>Histórico de atendimentos agendados e realizados</p>
+            </div>
+            
+            <div class="relatorio-card" onclick="gerarRelatorioCaixa()">
+                <div class="icone"><i class="fas fa-cash-register"></i></div>
+                <h3>Relatório de Caixa</h3>
+                <p>Movimentação detalhada do caixa por período</p>
+            </div>
+            
+            <div class="relatorio-card" onclick="gerarRelatorioGeral()">
+                <div class="icone"><i class="fas fa-chart-line"></i></div>
+                <h3>Relatório Geral</h3>
+                <p>Visão completa de todos os dados do sistema</p>
+            </div>
+        </div>
+        
+        <div class="box" id="filtrosBox">
+            <h2><i class="fas fa-filter"></i> Filtros</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Data Início</label>
+                    <input type="date" id="dataInicio">
+                </div>
+                <div class="form-group">
+                    <label>Data Fim</label>
+                    <input type="date" id="dataFim">
+                </div>
+                <div class="form-group">
+                    <label>Período Rápido</label>
+                    <select id="periodoRapido" onchange="aplicarPeriodoRapido()">
+                        <option value="">Selecione</option>
+                        <option value="hoje">Hoje</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes">Este Mês</option>
+                        <option value="ano">Este Ano</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="box" id="relatorioBox" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 id="relatorioTitulo"><i class="fas fa-file-alt"></i> Relatório</h2>
+                <div>
+                    <button class="btn btn-success" onclick="exportarPDF()">
+                        <i class="fas fa-file-pdf"></i> Exportar PDF
+                    </button>
+                    <button class="btn btn-info" onclick="window.print()">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+            
+            <div id="relatorioConteudo"></div>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        sistema.verificarAuth();
+        
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('dataFim').value = hoje;
+        
+        const primeiroDiaMes = new Date();
+        primeiroDiaMes.setDate(1);
+        document.getElementById('dataInicio').value = primeiroDiaMes.toISOString().split('T')[0];
+        
+        function aplicarPeriodoRapido() {
+            const periodo = document.getElementById('periodoRapido').value;
+            const hoje = new Date();
+            
+            if (periodo === 'hoje') {
+                const dataHoje = hoje.toISOString().split('T')[0];
+                document.getElementById('dataInicio').value = dataHoje;
+                document.getElementById('dataFim').value = dataHoje;
+            } else if (periodo === 'semana') {
+                const inicioSemana = new Date(hoje);
+                inicioSemana.setDate(inicioSemana.getDate() - inicioSemana.getDay());
+                document.getElementById('dataInicio').value = inicioSemana.toISOString().split('T')[0];
+                document.getElementById('dataFim').value = hoje.toISOString().split('T')[0];
+            } else if (periodo === 'mes') {
+                const inicioMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+                document.getElementById('dataInicio').value = inicioMes.toISOString().split('T')[0];
+                document.getElementById('dataFim').value = hoje.toISOString().split('T')[0];
+            } else if (periodo === 'ano') {
+                const inicioAno = new Date(hoje.getFullYear(), 0, 1);
+                document.getElementById('dataInicio').value = inicioAno.toISOString().split('T')[0];
+                document.getElementById('dataFim').value = hoje.toISOString().split('T')[0];
+            }
+        }
+        
+        function filtrarPorPeriodo(dados, campoData) {
+            const dataInicio = document.getElementById('dataInicio').value;
+            const dataFim = document.getElementById('dataFim').value;
+            
+            if (!dataInicio && !dataFim) return dados;
+            
+            return dados.filter(item => {
+                const data = item[campoData];
+                if (!data) return false;
+                
+                if (dataInicio && data < dataInicio) return false;
+                if (dataFim && data > dataFim) return false;
+                return true;
+            });
+        }
+        
+        function gerarRelatorioFinanceiro() {
+            const caixa = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            const despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            
+            const caixaFiltrado = filtrarPorPeriodo(caixa, 'data');
+            const despesasFiltradas = filtrarPorPeriodo(despesas, 'vencimento');
+            
+            const entradas = caixaFiltrado.filter(m => m.tipo === 'entrada').reduce((sum, m) => sum + m.valor, 0);
+            const saidas = caixaFiltrado.filter(m => m.tipo === 'saida').reduce((sum, m) => sum + m.valor, 0);
+            const despesasPagas = despesasFiltradas.filter(d => d.status === 'paga').reduce((sum, d) => sum + d.valor, 0);
+            const despesasPendentes = despesasFiltradas.filter(d => d.status === 'pendente').reduce((sum, d) => sum + d.valor, 0);
+            const saldo = entradas - saidas - despesasPagas;
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-dollar-sign"></i> Relatório Financeiro';
+            document.getElementById('relatorioConteudo').innerHTML = `
+                <div class="resumo-box">
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Entradas</span>
+                        <span class="resumo-valor positivo">${formatarMoeda(entradas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Saídas (Caixa)</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(saidas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Despesas Pagas</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(despesasPagas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Despesas Pendentes</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(despesasPendentes)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label"><strong>Saldo Final</strong></span>
+                        <span class="resumo-valor ${saldo >= 0 ? 'positivo' : 'negativo'}"><strong>${formatarMoeda(saldo)}</strong></span>
+                    </div>
+                </div>
+                <p style="color: #666; margin-top: 15px;"><i class="fas fa-info-circle"></i> Período: ${document.getElementById('dataInicio').value ? formatarData(document.getElementById('dataInicio').value) : 'Início'} até ${document.getElementById('dataFim').value ? formatarData(document.getElementById('dataFim').value) : 'Hoje'}</p>
+            `;
+            
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function gerarRelatorioClientes() {
+            const clientes = sistema.getClientes();
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-users"></i> Relatório de Clientes';
+            
+            if (clientes.length === 0) {
+                document.getElementById('relatorioConteudo').innerHTML = '<div class="empty-state"><i class="fas fa-user-slash"></i><p>Nenhum cliente cadastrado</p></div>';
+            } else {
+                let html = `
+                    <div class="resumo-box">
+                        <div class="resumo-item">
+                            <span class="resumo-label">Total de Clientes</span>
+                            <span class="resumo-valor">${clientes.length}</span>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Telefone</th>
+                                <th>Email</th>
+                                <th>Cidade</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                clientes.forEach(c => {
+                    html += `
+                        <tr>
+                            <td><strong>${c.nome}</strong></td>
+                            <td>${c.telefone || '-'}</td>
+                            <td>${c.email || '-'}</td>
+                            <td>${c.cidade || '-'}</td>
+                            <td>${c.estado || '-'}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('relatorioConteudo').innerHTML = html;
+            }
+            
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function gerarRelatorioDespesas() {
+            let despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            despesas = filtrarPorPeriodo(despesas, 'vencimento');
+            
+            const total = despesas.reduce((sum, d) => sum + d.valor, 0);
+            const pagas = despesas.filter(d => d.status === 'paga').reduce((sum, d) => sum + d.valor, 0);
+            const pendentes = despesas.filter(d => d.status === 'pendente').reduce((sum, d) => sum + d.valor, 0);
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-file-invoice-dollar"></i> Relatório de Despesas';
+            
+            let html = `
+                <div class="resumo-box">
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Despesas</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(total)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Despesas Pagas</span>
+                        <span class="resumo-valor">${formatarMoeda(pagas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Despesas Pendentes</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(pendentes)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Quantidade</span>
+                        <span class="resumo-valor">${despesas.length}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (despesas.length > 0) {
+                html += `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vencimento</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                despesas.sort((a, b) => new Date(a.vencimento) - new Date(b.vencimento));
+                
+                despesas.forEach(d => {
+                    const statusBadge = {
+                        'pendente': 'badge-warning',
+                        'paga': 'badge-success',
+                        'atrasada': 'badge-danger'
+                    }[d.status] || 'badge-info';
+                    
+                    const statusTexto = {
+                        'pendente': 'Pendente',
+                        'paga': 'Paga',
+                        'atrasada': 'Atrasada'
+                    }[d.status] || d.status;
+                    
+                    html += `
+                        <tr>
+                            <td>${formatarData(d.vencimento)}</td>
+                            <td><strong>${d.descricao}</strong></td>
+                            <td><span class="badge badge-info">${d.categoria}</span></td>
+                            <td><strong>${formatarMoeda(d.valor)}</strong></td>
+                            <td><span class="badge ${statusBadge}">${statusTexto}</span></td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+            }
+            
+            document.getElementById('relatorioConteudo').innerHTML = html;
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function gerarRelatorioAtendimentos() {
+            let atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            atendimentos = filtrarPorPeriodo(atendimentos, 'data');
+            
+            const total = atendimentos.length;
+            const confirmados = atendimentos.filter(a => a.status === 'confirmado').length;
+            const concluidos = atendimentos.filter(a => a.status === 'concluido').length;
+            const cancelados = atendimentos.filter(a => a.status === 'cancelado').length;
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-calendar-check"></i> Relatório de Atendimentos';
+            
+            let html = `
+                <div class="resumo-box">
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Atendimentos</span>
+                        <span class="resumo-valor">${total}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Confirmados</span>
+                        <span class="resumo-valor positivo">${confirmados}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Concluídos</span>
+                        <span class="resumo-valor positivo">${concluidos}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Cancelados</span>
+                        <span class="resumo-valor negativo">${cancelados}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (atendimentos.length > 0) {
+                html += `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Cliente</th>
+                                <th>Serviço</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                atendimentos.sort((a, b) => new Date(a.data + ' ' + a.hora) - new Date(b.data + ' ' + b.hora));
+                
+                atendimentos.forEach(a => {
+                    const statusBadge = {
+                        'agendado': 'badge-info',
+                        'confirmado': 'badge-success',
+                        'em-atendimento': 'badge-warning',
+                        'concluido': 'badge-success',
+                        'cancelado': 'badge-danger'
+                    }[a.status] || 'badge-info';
+                    
+                    const statusTexto = {
+                        'agendado': 'Agendado',
+                        'confirmado': 'Confirmado',
+                        'em-atendimento': 'Em Atendimento',
+                        'concluido': 'Concluído',
+                        'cancelado': 'Cancelado'
+                    }[a.status] || a.status;
+                    
+                    html += `
+                        <tr>
+                            <td>${formatarData(a.data)} ${a.hora}</td>
+                            <td><strong>${a.clienteNome}</strong><br>${a.clienteTelefone}</td>
+                            <td>${a.servico}</td>
+                            <td><span class="badge ${statusBadge}">${statusTexto}</span></td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+            }
+            
+            document.getElementById('relatorioConteudo').innerHTML = html;
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function gerarRelatorioCaixa() {
+            let movimentos = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            movimentos = filtrarPorPeriodo(movimentos, 'data');
+            
+            const entradas = movimentos.filter(m => m.tipo === 'entrada').reduce((sum, m) => sum + m.valor, 0);
+            const saidas = movimentos.filter(m => m.tipo === 'saida').reduce((sum, m) => sum + m.valor, 0);
+            const saldo = entradas - saidas;
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-cash-register"></i> Relatório de Caixa';
+            
+            let html = `
+                <div class="resumo-box">
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Entradas</span>
+                        <span class="resumo-valor positivo">${formatarMoeda(entradas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Saídas</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(saidas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label"><strong>Saldo</strong></span>
+                        <span class="resumo-valor ${saldo >= 0 ? 'positivo' : 'negativo'}"><strong>${formatarMoeda(saldo)}</strong></span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Movimentos</span>
+                        <span class="resumo-valor">${movimentos.length}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (movimentos.length > 0) {
+                html += `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Categoria</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                movimentos.sort((a, b) => new Date(b.data) - new Date(a.data));
+                
+                movimentos.forEach(m => {
+                    const badgeTipo = m.tipo === 'entrada' ? 'badge-success' : 'badge-danger';
+                    const tipoTexto = m.tipo === 'entrada' ? 'Entrada' : 'Saída';
+                    
+                    html += `
+                        <tr>
+                            <td>${formatarData(m.data)}</td>
+                            <td><span class="badge ${badgeTipo}">${tipoTexto}</span></td>
+                            <td><span class="badge badge-info">${m.categoria}</span></td>
+                            <td><strong>${m.descricao}</strong></td>
+                            <td><strong style="color: ${m.tipo === 'entrada' ? '#10b981' : '#ef4444'}">${formatarMoeda(m.valor)}</strong></td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+            }
+            
+            document.getElementById('relatorioConteudo').innerHTML = html;
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function gerarRelatorioGeral() {
+            const clientes = sistema.getClientes();
+            const caixa = JSON.parse(localStorage.getItem('sistema_caixa') || '[]');
+            const despesas = JSON.parse(localStorage.getItem('sistema_despesas') || '[]');
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            
+            const entradas = caixa.filter(m => m.tipo === 'entrada').reduce((sum, m) => sum + m.valor, 0);
+            const saidas = caixa.filter(m => m.tipo === 'saida').reduce((sum, m) => sum + m.valor, 0);
+            const despesasTotal = despesas.reduce((sum, d) => sum + d.valor, 0);
+            const saldo = entradas - saidas;
+            
+            document.getElementById('relatorioTitulo').innerHTML = '<i class="fas fa-chart-line"></i> Relatório Geral do Sistema';
+            document.getElementById('relatorioConteudo').innerHTML = `
+                <div class="resumo-box">
+                    <h3 style="margin-bottom: 15px; color: #667eea;">Visão Geral</h3>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Clientes</span>
+                        <span class="resumo-valor">${clientes.length}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total de Atendimentos</span>
+                        <span class="resumo-valor">${atendimentos.length}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Movimentos de Caixa</span>
+                        <span class="resumo-valor">${caixa.length}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Despesas Cadastradas</span>
+                        <span class="resumo-valor">${despesas.length}</span>
+                    </div>
+                </div>
+                
+                <div class="resumo-box" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: #667eea;">Resumo Financeiro</h3>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Entradas (Caixa)</span>
+                        <span class="resumo-valor positivo">${formatarMoeda(entradas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Saídas (Caixa)</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(saidas)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label">Total Despesas</span>
+                        <span class="resumo-valor negativo">${formatarMoeda(despesasTotal)}</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-label"><strong>Saldo em Caixa</strong></span>
+                        <span class="resumo-valor ${saldo >= 0 ? 'positivo' : 'negativo'}"><strong>${formatarMoeda(saldo)}</strong></span>
+                    </div>
+                </div>
+                
+                <p style="color: #666; margin-top: 20px; text-align: center;"><i class="fas fa-calendar"></i> Relatório gerado em ${formatarData(hoje)}</p>
+            `;
+            
+            document.getElementById('relatorioBox').style.display = 'block';
+            document.getElementById('relatorioBox').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function exportarPDF() {
+            alert('Funcionalidade de exportação PDF será implementada em breve!\nPor enquanto, use a opção Imprimir e salve como PDF.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 24px; }
+        
+        .btn-voltar {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-voltar:hover { background: rgba(255,255,255,0.3); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calendario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendario-header h3 {
+            font-size: 22px;
+            color: #333;
+        }
+        
+        .calendario-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .calendario {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .dia-semana {
+            text-align: center;
+            font-weight: 700;
+            color: #667eea;
+            padding: 10px;
+            font-size: 14px;
+        }
+        
+        .dia {
+            min-height: 100px;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .dia:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        .dia.outro-mes {
+            background: #f9fafb;
+            color: #9ca3af;
+        }
+        
+        .dia.hoje {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+        }
+        
+        .dia-numero {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .dia-eventos {
+            font-size: 11px;
+        }
+        
+        .evento-badge {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-bottom: 3px;
+            font-size: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .evento-badge.confirmado { background: #10b981; }
+        .evento-badge.cancelado { background: #ef4444; }
+        .evento-badge.concluido { background: #6b7280; }
+        
+        .lista-dia {
+            margin-top: 20px;
+        }
+        
+        .evento-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .evento-item.confirmado { border-left-color: #10b981; }
+        .evento-item.cancelado { border-left-color: #ef4444; }
+        .evento-item.concluido { border-left-color: #6b7280; }
+        
+        .evento-hora {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .evento-cliente {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        
+        .evento-servico {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-secondary { background: #e5e7eb; color: #374151; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.green .value { color: #10b981; }
+        .stat-card.orange { border-left-color: #f59e0b; }
+        .stat-card.orange .value { color: #f59e0b; }
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.red .value { color: #ef4444; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .calendario {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .dia {
+                min-height: 80px;
+                padding: 5px;
+            }
+            
+            .dia-numero {
+                font-size: 12px;
+            }
+            
+            .evento-badge {
+                font-size: 8px;
+                padding: 2px 4px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-calendar-alt"></i> Agenda</h1>
+        <button class="btn-voltar" onclick="window.location.href='sistema-principal.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="box">
+            <h2><i class="fas fa-building"></i> Informações da Empresa</h2>
+            <form id="formInfoEmpresa">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nome da Empresa</label>
+                        <input type="text" id="empresaNome" placeholder="Nome da empresa">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="text" id="empresaTelefone" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="empresaEmail" placeholder="email@empresa.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Site</label>
+                        <input type="text" id="empresaSite" placeholder="www.empresa.com.br">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Endereço Completo</label>
+                    <input type="text" id="empresaEndereco" placeholder="Rua, número, bairro, cidade - UF">
+                </div>
+                <div class="form-group">
+                    <label>Horário de Funcionamento</label>
+                    <input type="text" id="empresaHorario" placeholder="Ex: Seg-Sex: 08:00-18:00, Sáb: 08:00-12:00">
+                </div>
+                <div class="form-group">
+                    <label>Informações Adicionais</label>
+                    <textarea id="empresaInfo" rows="3" placeholder="Outras informações relevantes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Salvar Informações
+                </button>
+            </form>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Atendimentos Hoje</h4>
+                <div class="value" id="statHoje">0</div>
+            </div>
+            <div class="stat-card green">
+                <h4>Confirmados</h4>
+                <div class="value" id="statConfirmados">0</div>
+            </div>
+            <div class="stat-card orange">
+                <h4>Pendentes</h4>
+                <div class="value" id="statPendentes">0</div>
+            </div>
+            <div class="stat-card red">
+                <h4>Cancelados</h4>
+                <div class="value" id="statCancelados">0</div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <div class="calendario-header">
+                <h3 id="mesAno"></h3>
+                <div class="calendario-nav">
+                    <button class="btn btn-secondary" onclick="mesAnterior()">
+                        <i class="fas fa-chevron-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-primary" onclick="mesAtual()">
+                        <i class="fas fa-calendar-day"></i> Hoje
+                    </button>
+                    <button class="btn btn-secondary" onclick="proximoMes()">
+                        Próximo <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="calendario" id="calendario"></div>
+        </div>
+        
+        <div class="box" id="listaDia" style="display: none;">
+            <h2><i class="fas fa-list"></i> Atendimentos do Dia <span id="diaSelecionado"></span></h2>
+            <div id="eventosDia"></div>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        sistema.verificarAuth();
+        
+        let dataAtual = new Date();
+        let diaSelecionado = null;
+        
+        const meses = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
+        
+        const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        
+        function renderizarCalendario() {
+            const mes = dataAtual.getMonth();
+            const ano = dataAtual.getFullYear();
+            
+            document.getElementById('mesAno').textContent = `${meses[mes]} ${ano}`;
+            
+            const primeiroDia = new Date(ano, mes, 1).getDay();
+            const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+            const ultimoDiaMesAnterior = new Date(ano, mes, 0).getDate();
+            
+            const calendario = document.getElementById('calendario');
+            calendario.innerHTML = '';
+            
+            diasSemana.forEach(dia => {
+                const divDia = document.createElement('div');
+                divDia.className = 'dia-semana';
+                divDia.textContent = dia;
+                calendario.appendChild(divDia);
+            });
+            
+            for (let i = primeiroDia - 1; i >= 0; i--) {
+                const dia = ultimoDiaMesAnterior - i;
+                const divDia = criarDiaCalendario(dia, mes - 1, ano, true);
+                calendario.appendChild(divDia);
+            }
+            
+            const hoje = new Date();
+            for (let dia = 1; dia <= ultimoDia; dia++) {
+                const ehHoje = dia === hoje.getDate() && mes === hoje.getMonth() && ano === hoje.getFullYear();
+                const divDia = criarDiaCalendario(dia, mes, ano, false, ehHoje);
+                calendario.appendChild(divDia);
+            }
+            
+            const diasRestantes = 42 - (primeiroDia + ultimoDia);
+            for (let dia = 1; dia <= diasRestantes; dia++) {
+                const divDia = criarDiaCalendario(dia, mes + 1, ano, true);
+                calendario.appendChild(divDia);
+            }
+        }
+        
+        function criarDiaCalendario(dia, mes, ano, outroMes, ehHoje) {
+            const divDia = document.createElement('div');
+            divDia.className = 'dia';
+            if (outroMes) divDia.classList.add('outro-mes');
+            if (ehHoje) divDia.classList.add('hoje');
+            
+            const mesReal = mes < 0 ? 11 : mes > 11 ? 0 : mes;
+            const anoReal = mes < 0 ? ano - 1 : mes > 11 ? ano + 1 : ano;
+            
+            const dataStr = `${anoReal}-${String(mesReal + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+            
+            divDia.innerHTML = `<div class="dia-numero">${dia}</div><div class="dia-eventos" id="eventos-${dataStr}"></div>`;
+            
+            divDia.onclick = () => mostrarEventosDia(dataStr);
+            
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            const eventosDia = atendimentos.filter(a => a.data === dataStr);
+            
+            const eventosDiv = divDia.querySelector('.dia-eventos');
+            eventosDia.slice(0, 3).forEach(evento => {
+                const badge = document.createElement('span');
+                badge.className = `evento-badge ${evento.status}`;
+                badge.textContent = `${evento.hora} - ${evento.clienteNome}`;
+                badge.title = evento.servico;
+                eventosDiv.appendChild(badge);
+            });
+            
+            if (eventosDia.length > 3) {
+                const mais = document.createElement('span');
+                mais.style.fontSize = '10px';
+                mais.style.color = '#667eea';
+                mais.style.fontWeight = '600';
+                mais.textContent = `+${eventosDia.length - 3} mais`;
+                eventosDiv.appendChild(mais);
+            }
+            
+            return divDia;
+        }
+        
+        function mostrarEventosDia(data) {
+            diaSelecionado = data;
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            const eventosDia = atendimentos.filter(a => a.data === data).sort((a, b) => a.hora.localeCompare(b.hora));
+            
+            const listaDia = document.getElementById('listaDia');
+            const eventosDiaDiv = document.getElementById('eventosDia');
+            const diaSelDiv = document.getElementById('diaSelecionado');
+            
+            diaSelDiv.textContent = formatarData(data);
+            
+            if (eventosDia.length === 0) {
+                eventosDiaDiv.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Nenhum atendimento agendado para este dia</p></div>';
+            } else {
+                let html = '';
+                eventosDia.forEach(evento => {
+                    const statusBadge = {
+                        'agendado': 'badge-info',
+                        'confirmado': 'badge-success',
+                        'em-atendimento': 'badge-warning',
+                        'concluido': 'badge-secondary',
+                        'cancelado': 'badge-danger'
+                    }[evento.status] || 'badge-info';
+                    
+                    const statusTexto = {
+                        'agendado': 'Agendado',
+                        'confirmado': 'Confirmado',
+                        'em-atendimento': 'Em Atendimento',
+                        'concluido': 'Concluído',
+                        'cancelado': 'Cancelado'
+                    }[evento.status] || evento.status;
+                    
+                    html += `
+                        <div class="evento-item ${evento.status}">
+                            <div class="evento-hora">${evento.hora}</div>
+                            <div class="evento-cliente">${evento.clienteNome} - ${evento.clienteTelefone}
+                                <span class="badge ${statusBadge}">${statusTexto}</span>
+                            </div>
+                            <div class="evento-servico">${evento.servico}</div>
+                            ${evento.observacoes ? `<div class="evento-servico" style="margin-top: 5px; font-style: italic;">Obs: ${evento.observacoes}</div>` : ''}
+                        </div>
+                    `;
+                });
+                eventosDiaDiv.innerHTML = html;
+            }
+            
+            listaDia.style.display = 'block';
+            listaDia.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function mesAnterior() {
+            dataAtual.setMonth(dataAtual.getMonth() - 1);
+            renderizarCalendario();
+        }
+        
+        function proximoMes() {
+            dataAtual.setMonth(dataAtual.getMonth() + 1);
+            renderizarCalendario();
+        }
+        
+        function mesAtual() {
+            dataAtual = new Date();
+            renderizarCalendario();
+            const hoje = new Date().toISOString().split('T')[0];
+            mostrarEventosDia(hoje);
+        }
+        
+        function atualizarEstatisticas() {
+            const atendimentos = JSON.parse(localStorage.getItem('sistema_atendimentos') || '[]');
+            const hoje = new Date().toISOString().split('T')[0];
+            
+            const atendimentosHoje = atendimentos.filter(a => a.data === hoje);
+            const confirmados = atendimentos.filter(a => a.status === 'confirmado').length;
+            const pendentes = atendimentos.filter(a => a.status === 'agendado').length;
+            const cancelados = atendimentos.filter(a => a.status === 'cancelado').length;
+            
+            document.getElementById('statHoje').textContent = atendimentosHoje.length;
+            document.getElementById('statConfirmados').textContent = confirmados;
+            document.getElementById('statPendentes').textContent = pendentes;
+            document.getElementById('statCancelados').textContent = cancelados;
+        }
+        
+        function carregarInfoEmpresa() {
+            const info = JSON.parse(localStorage.getItem('sistema_info_empresa') || '{}');
+            
+            document.getElementById('empresaNome').value = info.nome || '';
+            document.getElementById('empresaTelefone').value = info.telefone || '';
+            document.getElementById('empresaEmail').value = info.email || '';
+            document.getElementById('empresaSite').value = info.site || '';
+            document.getElementById('empresaEndereco').value = info.endereco || '';
+            document.getElementById('empresaHorario').value = info.horario || '';
+            document.getElementById('empresaInfo').value = info.informacoes || '';
+        }
+        
+        document.getElementById('formInfoEmpresa').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const info = {
+                nome: document.getElementById('empresaNome').value,
+                telefone: document.getElementById('empresaTelefone').value,
+                email: document.getElementById('empresaEmail').value,
+                site: document.getElementById('empresaSite').value,
+                endereco: document.getElementById('empresaEndereco').value,
+                horario: document.getElementById('empresaHorario').value,
+                informacoes: document.getElementById('empresaInfo').value,
+                dataAtualizacao: new Date().toISOString()
+            };
+            
+            localStorage.setItem('sistema_info_empresa', JSON.stringify(info));
+            alert('Informações da empresa salvas com sucesso!');
+        });
+        
+        carregarInfoEmpresa();
+        renderizarCalendario();
+        atualizarEstatisticas();
+        
+        const hoje = new Date().toISOString().split('T')[0];
+        mostrarEventosDia(hoje);
+    </script>
+</body>
+</html>

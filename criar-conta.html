@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Sistema Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+        
+        .alert.error {
+            background: #fee;
+            color: #c00;
+            border-left: 4px solid #c00;
+        }
+        
+        .alert.show {
+            display: block;
+        }
+        
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .link a:hover {
+            text-decoration: underline;
+        }
+        
+        .required::after {
+            content: ' *';
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-user-plus"></i>
+            <h1>Criar Conta</h1>
+            <p>Sistema Empresarial</p>
+        </div>
+        
+        <div id="alert" class="alert"></div>
+        
+        <form id="cadastroForm">
+            <div class="form-group">
+                <label class="required">Nome da Empresa</label>
+                <input type="text" id="nomeEmpresa" required placeholder="Ex: Minha Empresa Ltda">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Nome do Responsável</label>
+                <input type="text" id="nome" required placeholder="Ex: João Silva">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">E-mail</label>
+                <input type="email" id="email" required placeholder="seu@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Telefone</label>
+                <input type="tel" id="telefone" required placeholder="(11) 99999-9999">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Senha</label>
+                <input type="password" id="senha" required placeholder="Mínimo 6 caracteres" minlength="6">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Confirmar Senha</label>
+                <input type="password" id="confirmarSenha" required placeholder="Digite a senha novamente">
+            </div>
+            
+            <button type="submit" class="btn">
+                <i class="fas fa-check"></i> Criar Minha Conta
+            </button>
+        </form>
+        
+        <div class="link">
+            Já tem uma conta? <a href="index-empresa.html">Fazer Login</a>
+        </div>
+    </div>
+    
+    <script src="sistema.js"></script>
+    <script>
+        document.getElementById('cadastroForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nomeEmpresa = document.getElementById('nomeEmpresa').value.trim();
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const senha = document.getElementById('senha').value;
+            const confirmarSenha = document.getElementById('confirmarSenha').value;
+            
+            const alert = document.getElementById('alert');
+            
+            // Validações
+            if (!nomeEmpresa || !nome || !email || !telefone || !senha) {
+                alert.textContent = 'Preencha todos os campos obrigatórios';
+                alert.className = 'alert error show';
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                alert.textContent = 'Digite um e-mail válido';
+                alert.className = 'alert error show';
+                return;
+            }
+            
+            if (senha.length < 6) {
+                alert.textContent = 'A senha deve ter no mínimo 6 caracteres';
+                alert.className = 'alert error show';
+                return;
+            }
+            
+            if (senha !== confirmarSenha) {
+                alert.textContent = 'As senhas não coincidem';
+                alert.className = 'alert error show';
+                return;
+            }
+            
+            // Verificar se email já existe
+            const usuarios = JSON.parse(localStorage.getItem('sistema_usuarios') || '[]');
+            if (usuarios.some(u => u.email === email)) {
+                alert.textContent = 'Este e-mail já está cadastrado';
+                alert.className = 'alert error show';
+                return;
+            }
+            
+            // Criar novo usuário
+            const novoUsuario = {
+                id: Date.now().toString(),
+                nomeEmpresa: nomeEmpresa,
+                nome: nome,
+                email: email,
+                telefone: telefone,
+                senha: senha,
+                tipo: 'admin',
+                dataCadastro: new Date().toISOString()
+            };
+            
+            usuarios.push(novoUsuario);
+            localStorage.setItem('sistema_usuarios', JSON.stringify(usuarios));
+            
+            // Mostrar sucesso
+            alert.textContent = 'Conta criada com sucesso! Redirecionando...';
+            alert.className = 'alert success show';
+            
+            // Redirecionar para login
+            setTimeout(() => {
+                window.location.href = 'index-empresa.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
